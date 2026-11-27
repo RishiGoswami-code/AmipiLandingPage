@@ -416,7 +416,7 @@ export default function HeroStage() {
       <div className="hero-viewport relative h-full w-full overflow-hidden">
         <div className="hero-backdrop z-0">
           <div className="hero-backdrop-pan">
-            <HeroVideo onChapter={setChapter} />
+            <HeroVideo start={revealed} onChapter={setChapter} />
           </div>
         </div>
 

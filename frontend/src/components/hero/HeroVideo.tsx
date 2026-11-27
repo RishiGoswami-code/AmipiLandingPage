@@ -75,9 +75,14 @@ function chapterAt(seconds: number) {
  * The hero's background film. Lives inside the intro's backdrop, so it is
  * what the third card shows and what that card opens out into.
  *
- * It starts playing on mount rather than when the intro resolves, so it is
- * already moving while it is still the small third card. Looped and muted
- * for good. Reports which piece is on screen through `onChapter`.
+ * It holds on its first frame (the necklace) while the intro runs, as the
+ * small third card, and starts from the beginning when the intro resolves
+ * (`start`). It used to start on mount, but the ~3.6s intro then used up the
+ * necklace's 3.1s and a first visit opened on the bracelet; when the film
+ * was slow to load it opened on the necklace instead, so the opening piece
+ * changed from visit to visit. Now it always opens on the necklace, with
+ * its caption. Looped and muted for good. Reports which piece is on screen
+ * through `onChapter`.
  *
  * Played from an effect instead of the `autoPlay` attribute, for two reasons:
  * visitors who asked for reduced motion get the still poster instead of the
@@ -88,7 +93,14 @@ function chapterAt(seconds: number) {
  * Decorative: the caption carries the message, so the film is hidden from
  * assistive technology.
  */
-export function HeroVideo({ onChapter }: { onChapter: (index: number) => void }) {
+export function HeroVideo({
+  start,
+  onChapter,
+}: {
+  /** False while the intro runs; the film starts when it turns true. */
+  start: boolean;
+  onChapter: (index: number) => void;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -133,7 +145,13 @@ export function HeroVideo({ onChapter }: { onChapter: (index: number) => void })
           video.buffered.length > 0 &&
           video.buffered.end(video.buffered.length - 1) >= video.duration - 0.1));
 
-    let wanted = true;
+    /* Not until the intro has resolved; and the very first play is from the
+       top, whatever a browser may have done before. */
+    let wanted = start;
+    if (start && !video.dataset.started) {
+      video.dataset.started = "1";
+      if (video.currentTime > 0) video.currentTime = 0;
+    }
     const tryPlay = () => {
       if (!wanted || !video.paused || !ready()) return;
       video.defaultPlaybackRate = 1;
@@ -179,7 +197,7 @@ export function HeroVideo({ onChapter }: { onChapter: (index: number) => void })
       video.removeEventListener("waiting", onWaiting);
       video.removeEventListener("timeupdate", sync);
     };
-  }, [onChapter]);
+  }, [onChapter, start]);
 
   return (
     <video
