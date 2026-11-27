@@ -100,14 +100,85 @@ export function HeroVideo({ onChapter }: { onChapter: (index: number) => void })
        for a caption that fades in anyway. React skips the re-render when the
        chapter has not changed. */
     const sync = () => onChapter(chapterAt(video.currentTime));
-    video.addEventListener("timeupdate", sync);
+
+    /* Start only once enough of the film is buffered, and pause cleanly if it
+       ever runs dry. On a first visit the file is still downloading: started
+       straight away, the film played a second, ran out of data, and when the
+       data caught up Chrome dropped the frames it had missed to get back in
+       time - it skipped ahead, which reads as the film playing fast. A
+       second visit, from cache, never stalled, so it looked normal. Holding
+       on the poster (the necklace, matching the first caption) until a few
+       seconds are ready makes the first visit play exactly like the rest.
+       The speed itself is pinned to 1x too, in case anything else set it. */
+    const AHEAD = 4; // seconds of film to have ready before playing
+    const bufferedAhead = () => {
+      const t = video.currentTime;
+      for (let i = 0; i < video.buffered.length; i++) {
+        if (video.buffered.start(i) <= t + 0.1 && video.buffered.end(i) > t) {
+          return video.buffered.end(i) - t;
+        }
+      }
+      return 0;
+    };
+    /* A browser may stop preloading a paused video short of AHEAD seconds;
+       after waiting this long, "enough to play through" is taken as enough,
+       so the film can never be held on the poster for good. */
+    const MAX_HOLD_MS = 6000;
+    let holdingSince = performance.now();
+    const ready = () =>
+      video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA &&
+      (bufferedAhead() >= AHEAD ||
+        performance.now() - holdingSince > MAX_HOLD_MS ||
+        (Number.isFinite(video.duration) &&
+          video.buffered.length > 0 &&
+          video.buffered.end(video.buffered.length - 1) >= video.duration - 0.1));
+
+    let wanted = true;
+    const tryPlay = () => {
+      if (!wanted || !video.paused || !ready()) return;
+      video.defaultPlaybackRate = 1;
+      video.playbackRate = 1;
+      /* Rejected when the browser blocks autoplay (e.g. some data-saver
+         modes). The poster stays up, matching the first caption. */
+      video.play().catch(() => {});
+    };
+    let poll = 0;
+    const startPolling = () => {
+      window.clearInterval(poll);
+      poll = window.setInterval(() => {
+        tryPlay();
+        if (!video.paused) window.clearInterval(poll);
+      }, 250);
+    };
+    /* Ran out of data mid-film: pause here and resume from this same frame
+       once there is enough again, instead of letting it skip. */
+    const onWaiting = () => {
+      if (video.paused) return;
+      video.pause();
+      holdingSince = performance.now();
+      startPolling();
+    };
 
     video.muted = true;
-    /* Rejected when the browser blocks autoplay (e.g. some data-saver modes).
-       The poster - the necklace - stays up, matching the first caption. */
-    video.play().catch(() => {});
+    video.defaultPlaybackRate = 1;
+    video.playbackRate = 1;
 
-    return () => video.removeEventListener("timeupdate", sync);
+    const READY_EVENTS = ["progress", "canplay", "canplaythrough", "loadeddata"] as const;
+    for (const type of READY_EVENTS) video.addEventListener(type, tryPlay);
+    video.addEventListener("waiting", onWaiting);
+    video.addEventListener("timeupdate", sync);
+    /* progress events stop once the browser has the whole file, so a short
+       poll covers the last stretch, and stops itself once the film runs. */
+    startPolling();
+    tryPlay();
+
+    return () => {
+      wanted = false;
+      window.clearInterval(poll);
+      for (const type of READY_EVENTS) video.removeEventListener(type, tryPlay);
+      video.removeEventListener("waiting", onWaiting);
+      video.removeEventListener("timeupdate", sync);
+    };
   }, [onChapter]);
 
   return (

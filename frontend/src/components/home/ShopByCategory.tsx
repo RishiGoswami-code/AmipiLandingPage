@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SectionRule } from "@/components/home/SectionRule";
 import { AMIPI_CATEGORY } from "@/lib/amipi";
+import { revealOnScroll } from "@/lib/revealOnScroll";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -27,7 +28,7 @@ type ShopCategory = {
 
 /**
  * Eight categories, in browse order: necklaces, bracelets, bands, studs,
- * earrings, rings, bangles, pendants.
+ * then earrings, pendants, rings, bangles (the order the manager set).
  *
  * Photography is the October `categoryImages` set, re-shot on brand-colour
  * grounds (navy, gold, red) in the `Update_Main` set, converted to WebP (the -v2 names keep image caches from serving the old shots) and filed under /public/categories (~1120px
@@ -57,7 +58,7 @@ const SHOP_CATEGORIES: ShopCategory[] = [
     alt: "Yellow and white gold diamond eternity bands worn on a hand holding a glass",
   },
   {
-    name: "Studs & Jackets",
+    name: "Studs",
     href: AMIPI_CATEGORY.studs,
     image: "/categories/studs-jackets-v2.webp",
     alt: "Round brilliant diamond stud earring in white gold, worn",
@@ -67,6 +68,12 @@ const SHOP_CATEGORIES: ShopCategory[] = [
     href: AMIPI_CATEGORY.earrings,
     image: "/categories/earrings-v2.webp",
     alt: "Pair of white gold diamond inside-out hoop earrings held between fingertips",
+  },
+  {
+    name: "Pendants",
+    href: AMIPI_CATEGORY.necklaces,
+    image: "/categories/pendants-v2.webp",
+    alt: "White gold diamond cross pendant on a fine chain, worn",
   },
   {
     name: "Rings",
@@ -79,12 +86,6 @@ const SHOP_CATEGORIES: ShopCategory[] = [
     href: AMIPI_CATEGORY.bangles,
     image: "/categories/bangles-v2.webp",
     alt: "Yellow and white gold diamond flexi bangles worn on crossed wrists",
-  },
-  {
-    name: "Pendants",
-    href: AMIPI_CATEGORY.necklaces,
-    image: "/categories/pendants-v2.webp",
-    alt: "White gold diamond cross pendant on a fine chain, worn",
   },
 ];
 
@@ -173,28 +174,11 @@ export function ShopByCategory() {
         return;
       }
 
+      /* The same reveal as New Arrivals and Trade Shows (lib/revealOnScroll),
+         card by card as each scrolls into view. */
       const cards =
         sectionRef.current?.querySelectorAll<HTMLElement>("[data-card]");
-      if (!cards || !cards.length) return;
-
-      /* The same one-shot rise-and-fade New Arrivals and Collections use, so
-         three consecutive sections reveal identically. Only the tiles that
-         start on screen are really animated — the rest are already scrolled
-         out of the row's own overflow when it fires, which is fine: this is a
-         page-entrance flourish, not a per-tile reveal. */
-      gsap.from(cards, {
-        opacity: 0,
-        y: 48,
-        scale: 0.96,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
+      if (cards) revealOnScroll(cards);
     },
     { scope: sectionRef },
   );
@@ -211,8 +195,7 @@ export function ShopByCategory() {
          15.5vw puts six tiles plus the clipped seventh across a ~1600px
          viewport, which is the reference proportion. The 11rem floor is for the
          bottom of the lg range: at 1024px the bare vw value resolves to 159px,
-         which leaves the mid-length labels ("Studs & Jackets") one word from
-         wrapping. "Anniversary Bands & Eternity" wraps to two lines at every
+         which leaves the mid-length labels one word from wrapping. "Anniversary Bands & Eternity" wraps to two lines at every
          width; captions are top-aligned, so that only deepens its own tile.
          Below the floor the row simply shows fewer tiles, which a scroller can
          afford.

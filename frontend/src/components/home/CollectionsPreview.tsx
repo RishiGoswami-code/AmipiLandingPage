@@ -16,22 +16,15 @@ type Collection = {
   image: string;
 };
 
-/** Six collections, left to right: gemstones, bezel-set, stackable, drop
- * earrings, bridal rings, multi-shape. Each name ends on a different word,
- * so the row doesn't read "Jewelry, Jewelry, Jewelry". */
+/** Six collections, left to right, named with one word each as the
+ * manager set them: Color, Bridal, Stack, Drop, Bezel, Multishape. */
 const PREVIEW_COLLECTIONS: Collection[] = [
-  { name: "Color Gemstones", image: "/Collections/color-collection-v2.webp" },
-  { name: "Bezel-Set Designs", image: "/Collections/bezel-set-collection-v2.webp" },
-  { name: "Stackable", image: "/Collections/stack-collection-v2.webp" },
-  { name: "Drop Earrings", image: "/Collections/cascade-collection.webp" },
-  {
-    name: "Bridal Rings",
-    image: "/Collections/ever-after-bridal-edit-v2.webp",
-  },
-  {
-    name: "Multi-Shape Jewelry",
-    image: "/Collections/mosaic-collection-v2.webp",
-  },
+  { name: "Color", image: "/Collections/color-collection-v2.webp" },
+  { name: "Bridal", image: "/Collections/ever-after-bridal-edit-v2.webp" },
+  { name: "Stack", image: "/Collections/stack-collection-v2.webp" },
+  { name: "Drop", image: "/Collections/cascade-collection.webp" },
+  { name: "Bezel", image: "/Collections/bezel-set-collection-v2.webp" },
+  { name: "Multishape", image: "/Collections/mosaic-collection-v2.webp" },
 ];
 
 /**
@@ -108,7 +101,7 @@ export function CollectionsPreview() {
             <div className="relative aspect-[4/5] overflow-hidden bg-background">
               <Image
                 src={collection.image}
-                alt={collection.name}
+                alt={`${collection.name} collection`}
                 fill
                 sizes="(min-width: 768px) 15vw, 31vw"
                 className="object-cover"

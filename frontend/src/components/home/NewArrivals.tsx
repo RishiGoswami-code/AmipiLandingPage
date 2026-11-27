@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { PillButton } from "@/components/ui/PillButton";
 import { SectionRule } from "@/components/home/SectionRule";
+import { revealOnScroll } from "@/lib/revealOnScroll";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -90,21 +91,7 @@ export function NewArrivals() {
 
       const cards =
         sectionRef.current?.querySelectorAll<HTMLElement>("[data-card]");
-      if (!cards || !cards.length) return;
-
-      gsap.from(cards, {
-        opacity: 0,
-        y: 48,
-        scale: 0.96,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
+      if (cards) revealOnScroll(cards);
     },
     { scope: sectionRef },
   );
