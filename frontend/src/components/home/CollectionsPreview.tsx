@@ -19,7 +19,7 @@ type Collection = {
 /** Six collections, left to right, named with one word each as the
  * manager set them: Color, Bridal, Stack, Drop, Bezel, Multishape. */
 const PREVIEW_COLLECTIONS: Collection[] = [
-  { name: "Color", image: "/Collections/color-collection-v2.webp" },
+  { name: "Color", image: "/Collections/color-collection-v3.webp" },
   { name: "Bridal", image: "/Collections/ever-after-bridal-edit-v2.webp" },
   { name: "Stack", image: "/Collections/stack-collection-v2.webp" },
   { name: "Drop", image: "/Collections/cascade-collection.webp" },
