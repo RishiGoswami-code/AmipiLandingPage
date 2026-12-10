@@ -39,10 +39,11 @@ const PREVIEW_COLLECTIONS: Collection[] = [
  * scrollbar (it plays back in reverse on the way up). In one row the tiles
  * would all move in step, so they share one timeline, each starting a
  * little after the one before it - a left-to-right cascade. The timeline
- * runs from the row entering the bottom of the screen until it is near the
- * top, so each tile takes more than half a screen of scrolling (the old
- * per-tile range was half): slow and smooth. `scrub: 1.5` (a 1.5s catch-up)
- * rather than `scrub: true`, so it eases after the scroll and doesn't fight
+ * runs from the row entering the bottom of the screen until it is about a
+ * third of the way down (two-thirds of a screen of scrolling), and trails
+ * the scroll by 1.15s - about 22% quicker than the 85% / 1.5s it had, as the
+ * team asked, with the same motion. A `scrub` catch-up rather than `true`,
+ * so it eases after the scroll and doesn't fight
  * Lenis's own smoothing. No pinning, so it adds no scroll length. Reduced
  * motion shows the row at rest.
  */
@@ -64,8 +65,8 @@ export function CollectionsPreview() {
         scrollTrigger: {
           trigger: row,
           start: "top bottom",
-          end: "top 15%",
-          scrub: 1.5,
+          end: "top 34%",
+          scrub: 1.15,
         },
       }).fromTo(
         tiles,

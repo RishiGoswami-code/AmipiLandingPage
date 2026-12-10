@@ -27,6 +27,7 @@ export function revealOnScroll(
   cards: ArrayLike<HTMLElement>,
   hidden: Hidden = { y: 48, scale: 0.96 },
   stagger = 0.1,
+  duration = 0.9,
 ) {
   const list = Array.from(cards);
   if (!list.length) return;
@@ -43,7 +44,7 @@ export function revealOnScroll(
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.9,
+        duration,
         ease: "power3.out",
         stagger,
         overwrite: true,

@@ -38,8 +38,9 @@ const LOGOS = [
 
 /**
  * Endless logo strip at the very bottom of the page, below the footer, on
- * the brand yellow (gold-500, #fed700). The logos are filled navy to read
- * on it.
+ * the brand light blue (ice-100, #edf1fd). The logos are filled navy to
+ * read on it. `tone="gold"` keeps the brand yellow (gold-500, #fed700)
+ * the strip had before, which the gift guide still uses.
  *
  * The list is rendered twice back to back and the track slides left by
  * exactly half its width, so the second copy lands where the first started
@@ -50,11 +51,11 @@ const LOGOS = [
  * The site's copyright line sits in this strip's bottom-left corner, as the
  * last thing on the page, rather than in the footer above.
  */
-export function PartnerMarquee() {
+export function PartnerMarquee({ tone = "light" }: { tone?: "light" | "gold" }) {
   return (
     <section
       aria-label="Our partners and memberships"
-      className="overflow-hidden bg-gold-500 pt-8 pb-4"
+      className={`overflow-hidden pt-8 pb-4 ${tone === "gold" ? "bg-gold-500" : "bg-ice-100"}`}
     >
       <div className="partner-marquee flex w-max items-center hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
         {[0, 1].map((copy) => (

@@ -688,11 +688,13 @@ function FilterBox({
   className?: string;
 }) {
   return (
-    <div className={`relative ${className}`}>
-      <span className="text-[11px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
+    <div className={`relative flex flex-col ${className}`}>
+      <span className="text-[12.5px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
         {label}
       </span>
-      <div className="mt-4 rounded-xl border border-navy-200 px-4 py-3.5">
+      {/* Grows to the row's height and centres its content, so the three
+          boxes stay level when Clarity takes two lines */}
+      <div className="mt-4 flex flex-1 items-center rounded-xl border border-navy-200 px-4 py-3.5">
         {children}
       </div>
     </div>
@@ -744,7 +746,7 @@ export function DiamondSearch() {
         <div className="mt-10">
           <div className="rounded-2xl border border-navy-200 p-6 sm:p-8">
             <div className="border-b border-navy-200 pb-5">
-              <span className="text-[11px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
+              <span className="text-[12.5px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
                 1. Shape
               </span>
             </div>
@@ -763,7 +765,7 @@ export function DiamondSearch() {
                     className={`group flex flex-col items-center overflow-hidden rounded-xl border pt-3 text-center transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none ${
                       active
                         ? "border-navy-700 bg-white text-navy-700 shadow-[0_10px_24px_-8px_rgba(18,25,38,0.45)]"
-                        : "border-transparent text-navy-700/85 hover:border-navy-700 hover:bg-white hover:text-navy-700 hover:shadow-[0_10px_24px_-8px_rgba(18,25,38,0.45)] focus-visible:border-navy-700 focus-visible:bg-white focus-visible:shadow-[0_10px_24px_-8px_rgba(18,25,38,0.45)]"
+                        : "border-transparent text-navy-800 hover:border-navy-700 hover:bg-white hover:text-navy-700 hover:shadow-[0_10px_24px_-8px_rgba(18,25,38,0.45)] focus-visible:border-navy-700 focus-visible:bg-white focus-visible:shadow-[0_10px_24px_-8px_rgba(18,25,38,0.45)]"
                     }`}
                   >
                     {photo ? (
@@ -783,7 +785,7 @@ export function DiamondSearch() {
                         lifted card - on hover/focus, and stays filled on the
                         selected shape. */}
                     <span
-                      className={`mt-auto block w-full py-2 text-[10px] font-semibold tracking-[0.15em] uppercase transition-colors duration-200 ${
+                      className={`mt-auto block w-full py-2 text-[11.5px] font-semibold tracking-[0.1em] uppercase transition-colors duration-200 ${
                         active
                           ? "bg-navy-700 text-gold-500"
                           : "group-hover:bg-navy-700 group-hover:text-gold-500 group-focus-visible:bg-navy-700 group-focus-visible:text-gold-500"
@@ -853,17 +855,17 @@ export function DiamondSearch() {
           </FilterBox>
 
           <FilterBox label="3. Color">
-            <div className="flex flex-wrap items-center justify-between gap-y-2">
+            <div className="flex w-full flex-wrap items-center justify-between gap-y-2">
               {COLORS.map((c, i) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setColor(c)}
                   aria-pressed={color === c}
-                  className={`flex-1 py-0.5 text-center text-xs font-semibold tracking-wide transition-colors ${
+                  className={`flex-1 py-0.5 text-center text-[13.5px] font-bold tracking-wide transition-colors ${
                     color === c
                       ? "text-navy-700 underline decoration-gold-500 decoration-2 underline-offset-4"
-                      : "text-navy-700/85 hover:text-navy-700"
+                      : "text-navy-800 hover:text-navy-950"
                   } ${i < COLORS.length - 1 ? "border-r border-navy-200" : ""}`}
                 >
                   {c}
@@ -873,18 +875,21 @@ export function DiamondSearch() {
           </FilterBox>
 
           <FilterBox label="4. Clarity">
-            <div className="flex flex-wrap items-center justify-between gap-y-2">
+            {/* Two rows of five: at the larger size the ten grades need ~360px
+                in one row, more than this box has below ~1500px wide, and a
+                cramped row ran "VVS1VVS2" together */}
+            <div className="grid w-full grid-cols-5 gap-y-2.5">
               {CLARITIES.map((c, i) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setClarity(c)}
                   aria-pressed={clarity === c}
-                  className={`flex-1 py-0.5 text-center text-xs font-semibold tracking-wide transition-colors ${
+                  className={`flex-1 py-0.5 text-center text-[13.5px] font-bold tracking-wide transition-colors ${
                     clarity === c
                       ? "text-navy-700 underline decoration-gold-500 decoration-2 underline-offset-4"
-                      : "text-navy-700/85 hover:text-navy-700"
-                  } ${i < CLARITIES.length - 1 ? "border-r border-navy-200" : ""}`}
+                      : "text-navy-800 hover:text-navy-950"
+                  } ${i % 5 !== 4 ? "border-r border-navy-200" : ""}`}
                 >
                   {c}
                 </button>
@@ -904,7 +909,7 @@ export function DiamondSearch() {
         </div>
 
         {/* Trust badges */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[11px] font-semibold tracking-[0.2em] text-navy-700/80 uppercase">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[12.5px] font-semibold tracking-[0.2em] text-navy-700 uppercase">
           <span className="inline-flex items-center gap-2">
             <Gem className="h-4 w-4 text-navy-700" />
             Ethical Sourcing

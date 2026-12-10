@@ -4,8 +4,8 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 /**
- * Footer newsletter sign-up: a soft rounded card in the brand light blue
- * (ice-200) with all its text - the small letterspaced label, the serif
+ * Footer newsletter sign-up: a soft rounded card in the brand yellow
+ * (gold-500, #fed700) with a deeper-gold border, all its text - the small letterspaced label, the serif
  * heading and the body copy - in the brand dark blue (navy-700), a pill email
  * field and a red Subscribe pill with a white label (the site's CTA red,
  * crimson-500, 5.8:1).
@@ -25,7 +25,7 @@ export function NewsletterCard() {
   return (
     <div
       id="newsletter"
-      className="w-full max-w-[19rem] rounded-2xl border border-navy-700/15 bg-ice-200 p-6 shadow-[0_18px_40px_-30px_rgba(27,36,56,0.45)]"
+      className="w-full max-w-[19rem] rounded-2xl border border-gold-600/60 bg-gold-500 p-6 shadow-[0_18px_40px_-30px_rgba(27,36,56,0.45)]"
     >
       <p className="text-[11px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
         Newsletter

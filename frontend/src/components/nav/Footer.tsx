@@ -72,14 +72,14 @@ export function Footer() {
             <div className="mt-6 space-y-3">
               <a
                 href="tel:+18005302647"
-                className="flex items-center gap-2.5 text-sm text-foreground/70 transition-colors hover:text-gold-500"
+                className="flex items-center gap-2.5 text-sm text-foreground/80 transition-colors hover:text-gold-500"
               >
                 <Phone className="h-4 w-4 shrink-0 text-gold-500" />
                 (800) 530-2647
               </a>
               <a
                 href="mailto:info@amipi.com"
-                className="flex items-center gap-2.5 text-sm text-foreground/70 transition-colors hover:text-gold-500"
+                className="flex items-center gap-2.5 text-sm text-foreground/80 transition-colors hover:text-gold-500"
               >
                 <Mail className="h-4 w-4 shrink-0 text-gold-500" />
                 info@amipi.com
@@ -114,7 +114,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold tracking-[0.3em] text-gold-500 uppercase">
+      <p className="text-[11px] font-semibold tracking-[0.3em] text-navy-700 uppercase">
         {title}
       </p>
       <ul className="mt-5 space-y-3">
@@ -122,13 +122,13 @@ function FooterColumn({
           <li key={link.label}>
             {isUnbuilt(link.href) ? (
               /* No page yet: InertLink stops the click jumping to the top. */
-              <InertLink className="text-sm text-foreground/60 transition-colors hover:text-foreground">
+              <InertLink className="text-sm text-foreground/75 transition-colors hover:text-foreground">
                 {link.label}
               </InertLink>
             ) : (
               <Link
                 href={link.href}
-                className="text-sm text-foreground/60 transition-colors hover:text-foreground"
+                className="text-sm text-foreground/75 transition-colors hover:text-foreground"
               >
                 {link.label}
               </Link>

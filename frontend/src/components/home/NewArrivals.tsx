@@ -115,7 +115,7 @@ export function NewArrivals() {
           </div>
           <Link
             href="/categories"
-            className="hidden shrink-0 items-center gap-2 text-[13px] font-semibold tracking-wide text-navy-700 decoration-gold-500 decoration-2 underline-offset-[6px] transition-colors hover:underline sm:flex"
+            className="hidden shrink-0 items-center gap-2 text-[13px] font-semibold tracking-wide text-crimson-500 decoration-crimson-500 decoration-2 underline-offset-[6px] transition-colors hover:text-crimson-600 hover:underline hover:decoration-crimson-600 focus-visible:text-crimson-600 focus-visible:underline sm:flex"
           >
             View All New
             <ArrowRight className="h-4 w-4" />

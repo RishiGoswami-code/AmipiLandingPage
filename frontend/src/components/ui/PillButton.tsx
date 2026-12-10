@@ -40,10 +40,11 @@ const VARIANT_CLASSES: Record<Variant, string> = {
      photography; the same hue muted to champagne reads as metal. Hover deepens
      to #d4ae5c, another stop from that same gradient. */
   gold: "bg-[#dfbf7b] text-navy-950 hover:bg-[#d4ae5c]",
-  /* The call-to-action red, for the home page below the hero: the brand
+  /* The call-to-action red, for every call to action on the home page: the brand
      crimson (crimson-500, the theme's --color-cta) with a white label,
      5.8:1. Hover deepens to crimson-600, 7.6:1. */
-  brand: "bg-crimson-500 text-white hover:bg-crimson-600",
+  brand:
+    "bg-crimson-500 text-white hover:bg-crimson-600 focus-visible:bg-crimson-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-500",
   /* The brand dark blue (#2c3b5b) with a white label, 11:1: the navbar's
      Login, which sits on the light-blue bar. */
   navy: "bg-navy-700 text-white hover:bg-navy-800",

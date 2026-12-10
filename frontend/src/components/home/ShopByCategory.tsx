@@ -178,7 +178,9 @@ export function ShopByCategory() {
          card by card as each scrolls into view. */
       const cards =
         sectionRef.current?.querySelectorAll<HTMLElement>("[data-card]");
-      if (cards) revealOnScroll(cards);
+      /* ~22% quicker than the other sections' reveal (0.7s, 0.08s apart,
+         against 0.9s and 0.1s), as the team asked for this section */
+      if (cards) revealOnScroll(cards, undefined, 0.08, 0.7);
     },
     { scope: sectionRef },
   );

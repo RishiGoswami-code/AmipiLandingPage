@@ -129,7 +129,7 @@ export function NavOverlay({
             </a>
             <PillButton
               href="/login"
-              variant="gold"
+              variant="brand"
               size="sm"
               icon="dot"
               onClick={onClose}

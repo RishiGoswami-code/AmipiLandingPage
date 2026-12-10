@@ -125,7 +125,7 @@ export default function GiftGuidePage() {
       </div>
       {/* The site chrome is hidden on this route (layout.tsx), so the home
           page's yellow partner belt is added here to close the page */}
-      <PartnerMarquee />
+      <PartnerMarquee tone="gold" />
     </div>
   );
 }

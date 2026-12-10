@@ -69,7 +69,7 @@ export function Navbar() {
   }, [open]);
 
   const linkClasses = [
-    "group/link relative text-[11px] font-bold tracking-[0.08em] uppercase transition-colors 2xl:tracking-[0.14em]",
+    "group/link relative text-[12px] font-bold 2xl:text-[13px] tracking-[0.08em] uppercase transition-colors 2xl:tracking-[0.14em]",
     "text-navy-700 hover:text-navy-900",
   ].join(" ");
 
@@ -122,7 +122,7 @@ export function Navbar() {
           {/* Bold, and so a few px wider: from 1280px the centred nav starts
               just past it, so the tracking is a touch tighter there (0.05em)
               to keep clear of FINE JEWELRY */}
-          <span className="hidden text-[8px] font-bold tracking-[0.05em] text-navy-700 uppercase xl:inline-block 2xl:text-[9.5px] 2xl:tracking-[0.14em] whitespace-nowrap">
+          <span className="hidden text-[10px] font-bold tracking-[0.04em] text-navy-700 uppercase xl:inline-block 2xl:text-[12px] 2xl:tracking-[0.1em] whitespace-nowrap">
             Celebrating 50 Years of Amipi
           </span>
         </Link>
@@ -142,14 +142,14 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (opens in a new tab)`}
-                  className="grid h-10 w-7 place-items-center transition-colors xl:w-9 text-navy-700 hover:text-navy-900"
+                  className="grid h-10 w-7 place-items-center transition-colors xl:w-8 2xl:w-9 text-navy-700 hover:text-navy-900"
                 >
                   <Icon className="h-5 w-5 xl:h-6 xl:w-6" />
                 </a>
               </li>
             ))}
           </ul>
-          <PillButton href="/login" variant="navy" size="sm" icon="dot">
+          <PillButton href="/login" variant="brand" size="sm" icon="dot">
             Login
           </PillButton>
         </div>
