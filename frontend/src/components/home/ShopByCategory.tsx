@@ -78,8 +78,8 @@ const SHOP_CATEGORIES: ShopCategory[] = [
   {
     name: "Rings",
     href: AMIPI_CATEGORY.rings,
-    image: "/categories/rings-v2.webp",
-    alt: "Round and emerald-cut bezel-set diamond rings in white gold, worn on one hand",
+    image: "/categories/rings-v3.webp",
+    alt: "Three halo diamond rings in white gold, round and emerald cut, worn on one hand beside a pink orchid",
   },
   {
     name: "Bangles",
