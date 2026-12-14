@@ -10,6 +10,13 @@ import { AMIPI_CATEGORY, AMIPI_FINE_JEWELRY } from "@/lib/amipi";
 const VIDEO_SRC = "/videos/hero.mp4";
 const POSTER_SRC = "/videos/hero-poster.webp";
 
+/* The film's speed, kept where Shruti set it (14 Dec 2026). Her clip of the
+   banner is this same film slowed evenly: every cut lands at 1.6x its time
+   in hero.mp4 (3.13s -> 5.0s, 6.3s -> 10.03s, 9.07s -> 14.5s), so it plays at
+   1 / 1.6 = 0.625x, about 25s a loop instead of 15.5s. The chapter times
+   below are positions in the file, so they need no change for this. */
+const PLAYBACK_RATE = 0.625;
+
 type Chapter = {
   /** Second of the film where this piece comes on screen. */
   from: number;
@@ -29,8 +36,9 @@ type Chapter = {
  * The film shows three pieces in turn and then a sliding gallery of the
  * wider collection; the caption and its button follow it. `from` values are
  * the cuts in hero.mp4, measured frame by frame (necklace 0-3.1s, bracelet
- * 3.1-6.3s, hoops 6.3-9.1s, the gallery 9.1s to the end at 15.5s);
- * re-measure them if the film is replaced.
+ * 3.1-6.3s, hoops 6.3-9.1s, the gallery 9.1s to the end at 15.5s; at
+ * PLAYBACK_RATE each takes 1.6x as long on screen); re-measure them if the
+ * film is replaced.
  */
 export const CHAPTERS: Chapter[] = [
   {
@@ -121,7 +129,8 @@ export function HeroVideo({
        second visit, from cache, never stalled, so it looked normal. Holding
        on the poster (the necklace, matching the first caption) until a few
        seconds are ready makes the first visit play exactly like the rest.
-       The speed itself is pinned to 1x too, in case anything else set it. */
+       The speed itself is pinned to PLAYBACK_RATE too, in case anything
+       else set it. */
     const AHEAD = 4; // seconds of film to have ready before playing
     const bufferedAhead = () => {
       const t = video.currentTime;
@@ -154,8 +163,8 @@ export function HeroVideo({
     }
     const tryPlay = () => {
       if (!wanted || !video.paused || !ready()) return;
-      video.defaultPlaybackRate = 1;
-      video.playbackRate = 1;
+      video.defaultPlaybackRate = PLAYBACK_RATE;
+      video.playbackRate = PLAYBACK_RATE;
       /* Rejected when the browser blocks autoplay (e.g. some data-saver
          modes). The poster stays up, matching the first caption. */
       video.play().catch(() => {});
@@ -178,8 +187,8 @@ export function HeroVideo({
     };
 
     video.muted = true;
-    video.defaultPlaybackRate = 1;
-    video.playbackRate = 1;
+    video.defaultPlaybackRate = PLAYBACK_RATE;
+    video.playbackRate = PLAYBACK_RATE;
 
     const READY_EVENTS = ["progress", "canplay", "canplaythrough", "loadeddata"] as const;
     for (const type of READY_EVENTS) video.addEventListener(type, tryPlay);

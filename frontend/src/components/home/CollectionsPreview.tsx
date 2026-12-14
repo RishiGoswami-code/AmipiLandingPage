@@ -16,16 +16,22 @@ type Collection = {
   image: string;
 };
 
-/** Six collections, left to right, named with one word each as the
- * manager set them: Color, Bridal, Stack, Drop, Bezel, Multishape. */
+/** Six collections, left to right, named as the manager set them: Color,
+ * Bridal, Stack, Drop, Bezel, Fancy Collection. The last was "Multishape";
+ * the team's rule is that any piece that isn't round diamonds is Fancy. */
 const PREVIEW_COLLECTIONS: Collection[] = [
   { name: "Color", image: "/Collections/color-collection-v3.webp" },
   { name: "Bridal", image: "/Collections/ever-after-bridal-edit-v2.webp" },
   { name: "Stack", image: "/Collections/stack-collection-v2.webp" },
   { name: "Drop", image: "/Collections/cascade-collection.webp" },
   { name: "Bezel", image: "/Collections/bezel-set-collection-v2.webp" },
-  { name: "Multishape", image: "/Collections/mosaic-collection-v2.webp" },
+  { name: "Fancy Collection", image: "/Collections/mosaic-collection-v2.webp" },
 ];
+
+/** "Color collection", but "Fancy Collection" rather than
+ *  "Fancy Collection collection". */
+const altFor = (name: string) =>
+  /collection$/i.test(name) ? name : `${name} collection`;
 
 /**
  * Collections - the editorial serif heading, then all six collections in a
@@ -102,7 +108,7 @@ export function CollectionsPreview() {
             <div className="relative aspect-[4/5] overflow-hidden bg-background">
               <Image
                 src={collection.image}
-                alt={`${collection.name} collection`}
+                alt={altFor(collection.name)}
                 fill
                 sizes="(min-width: 768px) 15vw, 31vw"
                 className="object-cover"

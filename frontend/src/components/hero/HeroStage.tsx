@@ -102,11 +102,31 @@ export default function HeroStage() {
          pre-hydration — so JS and CSS agree, and there is no frame where the
          lockup appears only to be taken away again.
       ------------------------------------------------------------------ */
-      if (reduced) {
+      /* ------------------------------------------------------------------
+         Late load: the finished hero is already on screen.
+
+         Until this script runs, the page shows the intro's first frame, a
+         black stage with the navbar held back. On a slow phone the script
+         can take 5-8s to arrive, and if it never does the page stays black,
+         which read as "the mobile version isn't loading". So hero.css shows
+         the finished hero by itself (the film's first frame and the navbar)
+         if the intro hasn't started 2.5s after the page first paints; see
+         "Slow-load fallback" there. When the script then arrives, playing
+         the intro would blank that hero out again and replay it from the
+         start, so it lands on the end state instead, and the film starts
+         straight away. The fallback has begun if the backdrop is no longer
+         fully transparent. On a normal load the script runs well inside the
+         2.5s, the backdrop is still hidden, and the intro plays as before.
+      ------------------------------------------------------------------ */
+      const late = parseFloat(getComputedStyle(backdrop).opacity) > 0;
+
+      if (reduced || late) {
         gsap.set(backdrop, { opacity: 1, "--hero-mask": MASK.full });
         gsap.set([cardOne, cardTwo], { display: "none" });
         gsap.set([mark, est, wordmark], { display: "none" });
         gsap.set(copy, { opacity: 1 });
+        /* The navbar is already showing; don't slide it in a second time. */
+        if (late) stage.dataset.heroLate = "";
         stage.dataset.heroIntro = "done";
         setRevealed(true);
         return;

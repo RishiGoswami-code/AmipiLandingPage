@@ -361,7 +361,7 @@
    Absence of a .hero-stage makes all of this inert, so the seven other routes
    are untouched.
 --------------------------------------------------------------------------- */
-body:has(.hero-stage:not([data-hero-intro="done"])) > header,
+body:has(.hero-stage[data-hero-intro="running"]) > header,
 body:has(.hero-stage:not([data-hero-intro="done"])) .assistant-fixed {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -373,6 +373,41 @@ body:has(.hero-stage:not([data-hero-intro="done"])) .assistant-fixed {
   animation: none !important;
 }
 
+/* ---------------------------------------------------------------------------
+   Slow-load fallback.
+
+   Before HeroStage's script runs ("pending"), the navbar is held back as
+   above, but by an animation rather than an !important rule: it stays hidden
+   for 2.5s and then fades in by itself, and the backdrop does the same, full
+   bleed, showing the film's first frame (its poster). On a normal load the
+   script flips the attribute to "running" well inside the 2.5s, these rules
+   stop matching, and the intro plays exactly as before. On a slow phone,
+   where the script can take 5-8s, the visitor gets the finished hero and the
+   menu instead of a black screen, and still gets them if the script never
+   arrives. HeroStage checks for this and skips the intro when it does run.
+
+   visibility as well as opacity, so the hidden navbar can't be tapped.
+--------------------------------------------------------------------------- */
+body:has(.hero-stage[data-hero-intro="pending"]) > header,
+.hero-stage[data-hero-intro="pending"] .hero-backdrop {
+  animation: heroFallbackIn 0.6s ease-out 2.5s both;
+}
+
+.hero-stage[data-hero-intro="pending"] .hero-backdrop {
+  --hero-mask: 1;
+}
+
+@keyframes heroFallbackIn {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 /* Targets .nav-bar rather than header itself: header is the containing block
    for the mobile menu overlay (a `position: fixed` child), and a CSS
    animation that touches `transform` - even animating in to `transform:
@@ -381,7 +416,7 @@ body:has(.hero-stage:not([data-hero-intro="done"])) .assistant-fixed {
    An identity matrix is still a transform per spec, so it traps the fixed
    overlay to header's own box instead of the viewport. Animating the bar
    row instead keeps header itself transform-free permanently. */
-body:has(.hero-stage[data-hero-intro="done"]) > header > .nav-bar {
+body:has(.hero-stage[data-hero-intro="done"]:not([data-hero-late])) > header > .nav-bar {
   animation: heroChromeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -430,6 +465,11 @@ body:has(.hero-stage[data-hero-intro="done"]) .assistant-fixed {
   .hero-stage[data-hero-intro="pending"] .hero-backdrop,
   .hero-stage[data-hero-intro="pending"] .hero-copy {
     opacity: 1;
+  }
+
+  /* Already showing; the slow-load fade-in would only hide it for 2.5s. */
+  .hero-stage[data-hero-intro="pending"] .hero-backdrop {
+    animation: none;
   }
 
   /* The two departing cards have no end state — they are gone by then, and so
