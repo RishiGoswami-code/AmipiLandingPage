@@ -10,12 +10,11 @@ import { AMIPI_CATEGORY, AMIPI_FINE_JEWELRY } from "@/lib/amipi";
 const VIDEO_SRC = "/videos/hero.mp4";
 const POSTER_SRC = "/videos/hero-poster.webp";
 
-/* The film's speed, kept where Shruti set it (14 Dec 2026). Her clip of the
-   banner is this same film slowed evenly: every cut lands at 1.6x its time
-   in hero.mp4 (3.13s -> 5.0s, 6.3s -> 10.03s, 9.07s -> 14.5s), so it plays at
-   1 / 1.6 = 0.625x, about 25s a loop instead of 15.5s. The chapter times
-   below are positions in the file, so they need no change for this. */
-const PLAYBACK_RATE = 0.625;
+/* The film is Shruti's own slower cut (14 Dec 2026), 1.6x the length of
+   the one before it (25s a loop instead of 15.5s), and plays at its natural
+   speed. Her export blends frames for the slow-down, so it plays smoother
+   than slowing the old file in code would. */
+const PLAYBACK_RATE = 1;
 
 type Chapter = {
   /** Second of the film where this piece comes on screen. */
@@ -35,10 +34,9 @@ type Chapter = {
 /**
  * The film shows three pieces in turn and then a sliding gallery of the
  * wider collection; the caption and its button follow it. `from` values are
- * the cuts in hero.mp4, measured frame by frame (necklace 0-3.1s, bracelet
- * 3.1-6.3s, hoops 6.3-9.1s, the gallery 9.1s to the end at 15.5s; at
- * PLAYBACK_RATE each takes 1.6x as long on screen); re-measure them if the
- * film is replaced.
+ * the cuts in hero.mp4, measured frame by frame (necklace 0-5s, bracelet
+ * 5-10s, hoops 10-14.5s, the gallery 14.5s to the end at 25s); re-measure
+ * them if the film is replaced.
  */
 export const CHAPTERS: Chapter[] = [
   {
@@ -49,21 +47,21 @@ export const CHAPTERS: Chapter[] = [
     tone: { title: "#f2c94c", kicker: "#ffffff", glow: "rgba(30, 14, 0, 0.8)" },
   },
   {
-    from: 3.1,
+    from: 5,
     kicker: "Made to be worn every day",
     title: "The Tennis Bracelet",
     href: AMIPI_CATEGORY.bracelets,
     tone: { title: "#ffffff", kicker: "#ffffff", glow: "rgba(30, 14, 0, 0.95)" },
   },
   {
-    from: 6.3,
+    from: 10,
     kicker: "Brilliance from every angle",
     title: "The Diamond Hoops",
     href: AMIPI_CATEGORY.earrings,
     tone: { title: "#ffffff", kicker: "#ffffff", glow: "rgba(30, 14, 0, 0.95)" },
   },
   {
-    from: 9.1,
+    from: 14.5,
     kicker: "Fine jewelry for every moment",
     title: "Discover the Collection",
     href: AMIPI_FINE_JEWELRY,
