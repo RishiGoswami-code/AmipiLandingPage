@@ -4,7 +4,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { NewsletterCard } from "./NewsletterCard";
 import { InertLink } from "./InertLink";
 import { UNBUILT, isUnbuilt } from "./navigation";
-import { italiana } from "@/styles/fonts";
 
 const SHOP_LINKS = [
   { label: "Categories", href: "/categories" },
@@ -33,9 +32,9 @@ const LEGAL_LINKS = [
  * fixed, so it scrolls normally and only appears once you reach the
  * bottom). The newsletter card on the left, then the four-column link grid,
  * in the same "one fair price, no bull" voice as the rest of the site. The
- * copyright line lives in the partner strip below (PartnerMarquee). Behind
- * it all the AMIPI wordmark runs very large and very faint, as in the gift
- * guide's footer (GiftGuideConnect).
+ * copyright line lives in the partner strip below (PartnerMarquee). The large
+ * faint AMIPI wordmark that used to sit behind it was taken out at the
+ * team's request (26 Dec 2026); the gift guide's footer keeps its own.
  *
  * All footer text is set in Manrope's 600 weight, the same as the SHOP /
  * COMPANY / LEGAL headings, so the headings never read lighter than the
@@ -43,18 +42,7 @@ const LEGAL_LINKS = [
  */
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-border bg-background px-6 pt-10 pb-6 sm:px-12 sm:pt-12 lg:px-20">
-      {/* The wordmark in the background: the navbar's Italiana, as wide as
-          the page and barely darker than the ground, so the columns over it
-          read as clearly as without it. From lg it is set against the right
-          edge instead of centred, so the newsletter card at the left does
-          not cover its first letter. */}
-      <p
-        aria-hidden
-        className={`${italiana.className} pointer-events-none absolute inset-x-0 bottom-[-0.12em] -z-10 text-center text-[24vw] leading-none tracking-[0.06em] text-navy-900/[0.045] uppercase select-none lg:pr-[1vw] lg:text-right`}
-      >
-        Amipi
-      </p>
+    <footer className="border-t border-border bg-background px-6 pt-10 pb-6 sm:px-12 sm:pt-12 lg:px-20">
       <div className="grid w-full gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
         <div className="flex justify-center lg:justify-start">
           <NewsletterCard />
