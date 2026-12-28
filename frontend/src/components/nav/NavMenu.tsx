@@ -144,16 +144,18 @@ export function NavMenu({
       data-nav-menu
       className="pointer-events-none absolute inset-0 hidden lg:block"
     >
-      {/* Centred in the room between the logo and the icons-and-Login
-          cluster rather than on the screen: the two ends are different
-          widths (the logo is the narrower one until the tagline shows at
-          xl, then the wider), so a screen-centred row sat closer to one of
-          them. Padding on one side moves the centre by half its width;
-          padding rather than a transform or `position: relative`, either
-          of which would become the containing block for the menus' panels
-          and shrink them to this row. */}
+      {/* Centred in the room between the logo and the Treasure Chest /
+          icons / Login cluster rather than on the screen: the two ends are
+          different widths, and change at each breakpoint (the chest is an
+          icon below xl and a labelled button from xl; the tagline shows
+          beside the logo only from 1850px), so a screen-centred row sat
+          closer to one of them. Padding on one side moves the centre by half
+          its width; the values are measured, not derived, so re-measure them
+          if either end changes. Padding rather than a transform or
+          `position: relative`, either of which would become the containing
+          block for the menus' panels and shrink them to this row. */}
       <nav
-        className="pointer-events-auto mx-auto flex h-full w-max items-center gap-1.5 lg:pr-20 xl:gap-2 xl:pr-0 xl:pl-[96px] 2xl:gap-6 2xl:pl-[136px]"
+        className="pointer-events-auto mx-auto flex h-full w-max items-center gap-1.5 lg:max-xl:pr-[127px] xl:gap-2 xl:max-2xl:pr-[252px] 2xl:gap-6 2xl:max-[1850px]:pr-[268px] min-[1850px]:pr-[5px]"
         aria-label="Primary"
       >
         {NAV_ITEMS.map((item) => {

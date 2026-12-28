@@ -8,6 +8,7 @@ import { PillButton } from "@/components/ui/PillButton";
 import { CONTACT } from "@/components/nav/navigation";
 import { NavMenu } from "@/components/nav/NavMenu";
 import { NavOverlay } from "@/components/nav/NavOverlay";
+import { TreasureChestLink } from "@/components/nav/TreasureChestLink";
 import { italiana } from "@/styles/fonts";
 
 /** Routes whose top section is a dark canvas. LINKS and the phone number used to
@@ -118,11 +119,11 @@ export function Navbar() {
           >
             Amipi
           </span>
-          <span className="hidden h-4 w-px bg-navy-700/30 xl:block mx-1.5" aria-hidden />
-          {/* Bold, and so a few px wider: from 1280px the centred nav starts
-              just past it, so the tracking is a touch tighter there (0.05em)
-              to keep clear of FINE JEWELRY */}
-          <span className="hidden text-[10px] font-bold tracking-[0.04em] text-navy-700 uppercase xl:inline-block 2xl:text-[12px] 2xl:tracking-[0.1em] whitespace-nowrap">
+          <span className="hidden h-4 w-px bg-navy-700/30 min-[1850px]:block mx-1.5" aria-hidden />
+          {/* Only from 1850px. Below that the bar has no room for both this
+              line and the Treasure Chest button, and the team chose the
+              button (28 Dec 2026). */}
+          <span className="hidden text-[10px] font-bold tracking-[0.04em] text-navy-700 uppercase min-[1850px]:inline-block 2xl:text-[12px] 2xl:tracking-[0.1em] whitespace-nowrap">
             Celebrating 50 Years of Amipi
           </span>
         </Link>
@@ -133,6 +134,7 @@ export function Navbar() {
         />
 
         <div className="relative z-10 ml-auto hidden items-center gap-2 lg:flex xl:gap-3">
+          <TreasureChestLink place="bar" />
           <span className="hidden h-5 w-px bg-navy-700/30 xl:block mr-1" aria-hidden />
           <ul className="flex items-center">
             {CONTACT.socials.map(({ label, href, Icon }) => (

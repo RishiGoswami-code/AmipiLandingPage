@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChevronDown, Mail, Phone } from "lucide-react";
 import { PillButton } from "@/components/ui/PillButton";
+import { TreasureChestLink } from "@/components/nav/TreasureChestLink";
 import {
   CONTACT,
   NAV_ITEMS,
@@ -75,6 +76,16 @@ export function NavOverlay({
           className="flex min-h-full flex-col px-edge pt-8 pb-12"
           aria-label="Primary"
         >
+          {/* The Treasure Chest first, above the five groups; it joins the
+              stagger just ahead of them. pt-2 leaves room for its NEW tag. */}
+          <div
+            style={{ transitionDelay: open ? "60ms" : "0ms" }}
+            className={`pt-2 pb-6 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+              open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            }`}
+          >
+            <TreasureChestLink place="menu" />
+          </div>
           {NAV_ITEMS.map((item, index) => (
             <div
               key={item.label}

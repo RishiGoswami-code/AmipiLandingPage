@@ -1,0 +1,73 @@
+/* The header's Treasure Chest button (TreasureChestLink.tsx). Scoped to this
+   module, so nothing here reaches any other component.
+
+   All motion is opt-in under (prefers-reduced-motion: no-preference): a
+   visitor who asked for reduced motion gets the same button with no shimmer
+   and no hover transition. Both effects touch only transform and box-shadow,
+   so neither moves anything around the button or changes the bar's height. */
+
+.link {
+  position: relative;
+}
+
+/* The NEW tag: a small red flag over the top-right corner. */
+.tag {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 2px 5px 1px;
+  font-size: 8px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--color-crimson-500);
+  box-shadow: 0 0 0 2px var(--color-ice-200);
+  pointer-events: none;
+}
+
+/* On the dark mobile menu the tag's ring matches that surface instead. */
+.tagOnDark {
+  box-shadow: 0 0 0 2px #0e0b0a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition:
+      box-shadow 150ms ease-out,
+      background-color 150ms ease-out;
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    box-shadow: 0 0 0 3px rgb(193 40 45 / 0.16), 0 6px 18px -6px rgb(193 40 45 / 0.55);
+  }
+
+  /* A band of light that sweeps across the tag once every 2.8s, then rests.
+     Moved with transform, inside the tag's own clipped box. */
+  .tag::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      rgb(255 255 255 / 0.75) 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%);
+    animation: tagShimmer 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes tagShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}

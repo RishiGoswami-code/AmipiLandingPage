@@ -29,3 +29,7 @@ export const AMIPI_CATEGORY = {
   /** "Flexi Bangles" */
   bangles: `${AMIPI}/flexi-bangles/`,
 } as const;
+
+/** The Amipi Treasure Chest library, its own site (checked 28 Dec 2026). The
+ *  header's Treasure Chest button opens it in a new tab. */
+export const AMIPI_TREASURE_CHEST = "https://library.amipi.com";
