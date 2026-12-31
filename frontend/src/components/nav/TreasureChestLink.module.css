@@ -2,28 +2,44 @@
    module, so nothing here reaches any other component.
 
    All motion is opt-in under (prefers-reduced-motion: no-preference): a
-   visitor who asked for reduced motion gets the same button with no shimmer
-   and no hover transition. Both effects touch only transform and box-shadow,
-   so neither moves anything around the button or changes the bar's height. */
+   visitor who asked for reduced motion gets the same red button, still.
+   Both effects touch only box-shadow and transform, so neither moves
+   anything around the button or changes the bar's height. */
 
 .link {
   position: relative;
+  transition: background-color 150ms ease-out;
 }
 
-/* The NEW tag: a small red flag over the top-right corner. */
+.link:focus-visible {
+  outline: 2px solid var(--color-crimson-500);
+  outline-offset: 3px;
+}
+
+/* Holds the light sweep, clipped to the pill. A child of its own rather
+   than overflow: hidden on the link, which would clip the NEW tag too. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The NEW tag: a small white flag with red letters over the top-right
+   corner, still, so the button itself carries the motion. */
 .tag {
   position: absolute;
   top: -7px;
   right: -9px;
-  overflow: hidden;
   border-radius: 999px;
   padding: 2px 5px 1px;
   font-size: 8px;
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #fff;
-  background: var(--color-crimson-500);
+  color: var(--color-crimson-500);
+  background: #fff;
   box-shadow: 0 0 0 2px var(--color-ice-200);
   pointer-events: none;
 }
@@ -34,39 +50,44 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The pulse: a red ring that grows out from the pill and fades, every
+     2s, like a pulsing email CTA. */
   .link {
-    transition:
-      box-shadow 150ms ease-out,
-      background-color 150ms ease-out;
+    animation: chestPulse 2s ease-out infinite;
   }
 
-  .link:hover,
-  .link:focus-visible {
-    box-shadow: 0 0 0 3px rgb(193 40 45 / 0.16), 0 6px 18px -6px rgb(193 40 45 / 0.55);
-  }
-
-  /* A band of light that sweeps across the tag once every 2.8s, then rests.
-     Moved with transform, inside the tag's own clipped box. */
-  .tag::after {
+  /* A band of light that sweeps across the whole pill, then rests; one
+     pass every 3s. */
+  .sheen::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
       100deg,
-      transparent 25%,
-      rgb(255 255 255 / 0.75) 50%,
-      transparent 75%
+      transparent 30%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 70%
     );
     transform: translateX(-120%);
-    animation: tagShimmer 2.8s ease-in-out infinite;
+    animation: chestSheen 3s ease-in-out infinite;
   }
 }
 
-@keyframes tagShimmer {
+@keyframes chestPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(193 40 45 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(193 40 45 / 0);
+  }
+}
+
+@keyframes chestSheen {
   0% {
     transform: translateX(-120%);
   }
-  45%,
+  40%,
   100% {
     transform: translateX(120%);
   }
