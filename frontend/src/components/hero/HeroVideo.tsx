@@ -10,11 +10,11 @@ import { AMIPI_CATEGORY, AMIPI_FINE_JEWELRY } from "@/lib/amipi";
 const VIDEO_SRC = "/videos/hero.mp4";
 const POSTER_SRC = "/videos/hero-poster.webp";
 
-/* The film is the 31 Dec 2026 cut (20.2s), played a touch slower than its
-   natural speed so each piece stays on screen long enough to take in: at
-   0.9x a loop lasts about 22.4s. 0.9 is the speed the team picked; much
-   slower and the motion starts to look stepped. */
-const PLAYBACK_RATE = 0.9;
+/* The film is the 31 Dec 2026 cut (20.2s), played slower than its natural
+   speed so each piece stays on screen long enough to take in: at 0.75x a
+   loop lasts about 27s. 0.75 is the speed the team picked (first 0.9, then
+   slower still). */
+const PLAYBACK_RATE = 0.75;
 
 type Chapter = {
   /** Second of the film where this piece comes on screen. */
