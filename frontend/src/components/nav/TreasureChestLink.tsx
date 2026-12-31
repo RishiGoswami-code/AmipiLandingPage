@@ -7,9 +7,8 @@ import styles from "./TreasureChestLink.module.css";
  * middle-click.
  *
  * A filled brand-red pill with white text (the team's call, 31 Dec 2026),
- * made to catch the eye: a red ring pulses out from it and a band of light
- * sweeps across it (TreasureChestLink.module.css), with a still white NEW
- * tag on its corner.
+ * made to catch the eye: a band of light sweeps across it
+ * (TreasureChestLink.module.css), with a still white NEW tag on its corner.
  *
  * `bar` is the header's version. From 1280px it carries the full label; from
  * 1024 to 1279px, where the bar has no room for it, it is a chest icon with

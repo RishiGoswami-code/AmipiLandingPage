@@ -3,8 +3,8 @@
 
    All motion is opt-in under (prefers-reduced-motion: no-preference): a
    visitor who asked for reduced motion gets the same red button, still.
-   Both effects touch only box-shadow and transform, so neither moves
-   anything around the button or changes the bar's height. */
+   The sweep moves only by transform, so nothing around the button moves
+   and the bar's height doesn't change. */
 
 .link {
   position: relative;
@@ -50,12 +50,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The pulse: a red ring that grows out from the pill and fades, every
-     2s, like a pulsing email CTA. */
-  .link {
-    animation: chestPulse 2s ease-out infinite;
-  }
-
   /* A band of light that sweeps across the whole pill, then rests; one
      pass every 3s. */
   .sheen::after {
@@ -70,16 +64,6 @@
     );
     transform: translateX(-120%);
     animation: chestSheen 3s ease-in-out infinite;
-  }
-}
-
-@keyframes chestPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(193 40 45 / 0.6);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 10px rgb(193 40 45 / 0);
   }
 }
 

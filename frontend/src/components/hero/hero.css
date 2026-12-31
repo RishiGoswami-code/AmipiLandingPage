@@ -529,3 +529,25 @@ body:has(.hero-stage[data-hero-intro="done"]) .assistant-fixed {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The caption's "Shop now": a red ring pulses out from the button and fades,
+   every 2s, like a pulsing email CTA (the team's call, 31 Dec 2026). Only
+   box-shadow moves, so nothing around the button shifts. Opt-in under
+   no-preference: with reduced motion asked for, the button stays still.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cta-pulse {
+    animation: heroCtaPulse 2s ease-out infinite;
+  }
+}
+
+@keyframes heroCtaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(193 40 45 / 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(193 40 45 / 0);
+  }
+}

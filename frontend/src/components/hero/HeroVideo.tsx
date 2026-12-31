@@ -252,7 +252,7 @@ export function HeroCaption({ index }: { index: number }) {
         </h2>
       </div>
       <div className="mt-7">
-        <PillButton href={chapter.href} variant="brand" icon="arrow">
+        <PillButton href={chapter.href} variant="brand" icon="arrow" className="hero-cta-pulse">
           {chapter.cta ?? "Shop now"}
         </PillButton>
       </div>
