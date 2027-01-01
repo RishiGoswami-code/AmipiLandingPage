@@ -531,25 +531,24 @@ body:has(.hero-stage[data-hero-intro="done"]) .assistant-fixed {
 }
 
 /* ---------------------------------------------------------------------------
-   The caption's "Shop now" pulses like the team's reference, the Email on
-   Acid "Start Today" CTA (31 Dec 2026): the button itself swells to 1.14x
-   its size and settles back, every 0.8s, both figures measured from that
-   GIF's frames. Grows from its centre and moves only by transform, so
-   nothing around it shifts. Opt-in under no-preference: with reduced
-   motion asked for, the button stays still.
+   The caption's "Shop now": a red ring pulses out from the button and fades,
+   every 2s (the team's call, 31 Dec 2026; 1 Jan 2027 it went back to this
+   after a spell with the swelling pulse the Treasure Chest now has). Only
+   box-shadow moves, so nothing around the button shifts. Opt-in under
+   no-preference: with reduced motion asked for, the button stays still.
    --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero-cta-pulse {
-    animation: heroCtaPulse 0.8s ease-in-out infinite;
+    animation: heroCtaPulse 2s ease-out infinite;
   }
 }
 
 @keyframes heroCtaPulse {
-  0%,
-  100% {
-    transform: scale(1);
+  0% {
+    box-shadow: 0 0 0 0 rgb(193 40 45 / 0.7);
   }
-  50% {
-    transform: scale(1.14);
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(193 40 45 / 0);
   }
 }

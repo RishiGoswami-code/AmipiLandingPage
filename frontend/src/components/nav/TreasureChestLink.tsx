@@ -7,8 +7,8 @@ import styles from "./TreasureChestLink.module.css";
  * middle-click.
  *
  * A filled brand-red pill with white text (the team's call, 31 Dec 2026),
- * made to catch the eye: a band of light sweeps across it
- * (TreasureChestLink.module.css), with a still white NEW tag on its corner.
+ * made to catch the eye: it swells and settles in a steady pulse
+ * (TreasureChestLink.module.css), with a white NEW tag on its corner.
  *
  * `bar` is the header's version. From 1280px it carries the full label; from
  * 1024 to 1279px, where the bar has no room for it, it is a chest icon with
@@ -26,9 +26,8 @@ export function TreasureChestLink({ place }: { place: "bar" | "menu" }) {
         aria-label={`${label}, new (opens in a new tab)`}
         className={`${styles.link} inline-flex h-10 items-center gap-2 rounded-full bg-crimson-500 px-5 text-[12px] font-bold tracking-[0.06em] whitespace-nowrap text-white hover:bg-crimson-600`}
       >
-        <span aria-hidden className={styles.sheen} />
-        <ChestIcon className="relative h-4 w-4" />
-        <span className="relative">{label}</span>
+        <ChestIcon className="h-4 w-4" />
+        {label}
         <span aria-hidden className={`${styles.tag} ${styles.tagOnDark} uppercase`}>
           New
         </span>
@@ -44,9 +43,8 @@ export function TreasureChestLink({ place }: { place: "bar" | "menu" }) {
       title={label}
       className={`${styles.link} inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-crimson-500 text-white hover:bg-crimson-600 w-10 xl:w-auto xl:px-4`}
     >
-      <span aria-hidden className={styles.sheen} />
-      <ChestIcon className="relative h-[18px] w-[18px] xl:hidden" />
-      <span className="relative hidden text-[12px] font-bold tracking-[0.04em] whitespace-nowrap xl:inline">
+      <ChestIcon className="h-[18px] w-[18px] xl:hidden" />
+      <span className="hidden text-[12px] font-bold tracking-[0.04em] whitespace-nowrap xl:inline">
         {label}
       </span>
       <span aria-hidden className={`${styles.tag} uppercase`}>

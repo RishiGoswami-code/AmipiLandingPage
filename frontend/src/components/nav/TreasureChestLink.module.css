@@ -3,7 +3,7 @@
 
    All motion is opt-in under (prefers-reduced-motion: no-preference): a
    visitor who asked for reduced motion gets the same red button, still.
-   The sweep moves only by transform, so nothing around the button moves
+   The pulse moves only by transform, so nothing around the button moves
    and the bar's height doesn't change. */
 
 .link {
@@ -16,18 +16,8 @@
   outline-offset: 3px;
 }
 
-/* Holds the light sweep, clipped to the pill. A child of its own rather
-   than overflow: hidden on the link, which would clip the NEW tag too. */
-.sheen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
 /* The NEW tag: a small white flag with red letters over the top-right
-   corner, still, so the button itself carries the motion. */
+   corner. It has no motion of its own; it swells with the button. */
 .tag {
   position: absolute;
   top: -7px;
@@ -50,29 +40,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* A band of light that sweeps across the whole pill, then rests; one
-     pass every 3s. */
-  .sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      100deg,
-      transparent 30%,
-      rgb(255 255 255 / 0.45) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    animation: chestSheen 3s ease-in-out infinite;
+  /* The same pulse the hero's "Shop now" had from the team's reference, the
+     Email on Acid "Start Today" CTA: the whole button, tag and all, swells
+     to 1.14x and settles back every 0.8s, from its centre. */
+  .link {
+    animation: chestPulse 0.8s ease-in-out infinite;
   }
 }
 
-@keyframes chestSheen {
-  0% {
-    transform: translateX(-120%);
-  }
-  40%,
+@keyframes chestPulse {
+  0%,
   100% {
-    transform: translateX(120%);
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
   }
 }
